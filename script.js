@@ -74,14 +74,12 @@ btnCopiarDir.addEventListener("click", async () => {
   }
 });
 
-// 6. GALERÍA INTERACTIVA (LIGHTBOX)
+// 6. VISOR LIGHTBOX PARA FOTO ACTUAL
 const fotosBotones = document.querySelectorAll(".foto-item");
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lb-img");
 const lbContador = document.getElementById("lb-contador");
 const btnCerrar = document.getElementById("lb-cerrar");
-const btnPrev = document.getElementById("lb-prev");
-const btnNext = document.getElementById("lb-next");
 
 const rutasFotos = Array.from(fotosBotones).map((btn) => btn.querySelector("img").src);
 let indiceActual = 0;
@@ -104,8 +102,6 @@ fotosBotones.forEach((btn, idx) => {
 });
 
 btnCerrar.addEventListener("click", cerrarLightbox);
-btnPrev.addEventListener("click", () => mostrarFoto(indiceActual - 1));
-btnNext.addEventListener("click", () => mostrarFoto(indiceActual + 1));
 
 lightbox.addEventListener("click", (e) => {
   if (e.target === lightbox) cerrarLightbox();
@@ -114,11 +110,9 @@ lightbox.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (!lightbox.classList.contains("activo")) return;
   if (e.key === "Escape") cerrarLightbox();
-  if (e.key === "ArrowLeft") mostrarFoto(indiceActual - 1);
-  if (e.key === "ArrowRight") mostrarFoto(indiceActual + 1);
 });
 
-// 7. ANIMACIONES AL HACER SCROLL + HILO ROJO CURSIVO
+// 7. ANIMACIONES AL HACER SCROLL
 const secciones = document.querySelectorAll(".revelar");
 const observador = new IntersectionObserver(
   (entries) => {

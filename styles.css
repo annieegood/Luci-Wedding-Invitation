@@ -244,7 +244,7 @@ body {
   color: var(--blanco);
 }
 
-/* IMÁGENES FLORALES (i1.png Y i2.png) */
+/* IMÁGENES FLORALES */
 .flor-img {
   pointer-events: none;
   user-select: none;
@@ -260,6 +260,30 @@ body {
   display: block;
 }
 
+/* i4 ARRIBA DERECHA Y ABAJO IZQUIERDA EN NUESTRA HISTORIA */
+.flor-i4-sup-der {
+  position: absolute;
+  top: 22px;
+  right: -26px;
+  width: 112px;
+  height: auto;
+  z-index: 1;
+  opacity: 0.92;
+  transform: scaleX(-1) rotate(-18deg);
+}
+
+.flor-i4-inf-izq {
+  position: absolute;
+  bottom: 18px;
+  left: -26px;
+  width: 112px;
+  height: auto;
+  z-index: 1;
+  opacity: 0.92;
+  transform: rotate(18deg);
+}
+
+/* i3 ARRIBA IZQUIERDA Y ABAJO DERECHA EN UBICACIÓN */
 .flor-nube-esq-sup {
   position: absolute;
   top: -12px;
@@ -317,6 +341,18 @@ body {
   font-size: 1.48rem;
   color: var(--azul-rey);
   line-height: 1.45;
+}
+
+.frase-historia {
+  position: relative;
+  z-index: 2;
+  font-family: var(--fuente-serif);
+  font-style: italic;
+  font-size: 1.38rem;
+  color: var(--azul-rey);
+  line-height: 1.45;
+  max-width: 350px;
+  margin: 0 auto 1.3rem;
 }
 
 .separador-fino {
@@ -383,50 +419,12 @@ body {
   display: block;
 }
 
-/* HISTORIA CON HILO ROJO CURSIVO */
-.historia-hilo-contenedor {
+/* HISTORIA Y FOTO ACTUAL */
+.historia-contenedor {
   position: relative;
   z-index: 2;
   max-width: 380px;
-  margin: 1.5rem auto 0;
-}
-
-.zona-ninos {
-  position: relative;
-  margin-bottom: 2.2rem;
-}
-
-.svg-hilo-cursivo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.trazo-hilo {
-  stroke: #B8292F;
-  stroke-width: 2.3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
-  filter: drop-shadow(0 2px 4px rgba(184, 41, 47, 0.28));
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
-  transition: stroke-dashoffset 1.9s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.revelar.visible .trazo-hilo {
-  stroke-dashoffset: 0;
-}
-
-.fila-ninos {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: space-between;
-  gap: 1.8rem;
+  margin: 0.5rem auto 0;
 }
 
 .fila-actual {
@@ -438,9 +436,9 @@ body {
 
 .foto-item.polaroid {
   background-color: var(--blanco);
-  padding: 0.55rem 0.55rem 0.78rem;
+  padding: 0.6rem 0.6rem 0.85rem;
   border: 1px solid var(--beige-arena);
-  border-radius: 8px;
+  border-radius: 10px;
   box-shadow: 0 12px 26px rgba(15, 44, 89, 0.13);
   cursor: pointer;
   transition: transform 0.35s ease, box-shadow 0.35s ease;
@@ -449,38 +447,22 @@ body {
   align-items: center;
 }
 
-.fila-ninos .polaroid {
-  width: 44%;
-}
-
-.polaroid.izq {
-  transform: rotate(-3deg);
-}
-
-.polaroid.der {
-  transform: rotate(3deg);
-}
-
 .polaroid.actual {
   width: 78%;
   transform: rotate(0deg);
 }
 
 .foto-item.polaroid:hover {
-  transform: scale(1.04) rotate(0deg);
+  transform: scale(1.03);
   box-shadow: 0 16px 32px rgba(15, 44, 89, 0.2);
 }
 
-.foto-item.polaroid img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 4px;
-  display: block;
-}
-
 .polaroid.actual img {
+  width: 100%;
   aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
 }
 
 .etiqueta-polaroid {
@@ -488,7 +470,7 @@ body {
   font-style: italic;
   font-size: 1.15rem;
   color: var(--azul-rey);
-  margin-top: 0.45rem;
+  margin-top: 0.5rem;
 }
 
 /* TARJETA EVENTO E ITINERARIO FIJO */
@@ -633,23 +615,6 @@ body {
   cursor: pointer;
   line-height: 1;
 }
-
-.lb-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.14);
-  border: none;
-  color: var(--blanco);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  font-size: 1.1rem;
-  cursor: pointer;
-}
-
-.lb-prev { left: 14px; }
-.lb-next { right: 14px; }
 
 .lb-contador {
   position: absolute;
