@@ -228,6 +228,7 @@ body {
   position: relative;
   padding: 3.6rem 2rem;
   text-align: center;
+  overflow: hidden;
 }
 
 .seccion-blanca {
@@ -243,15 +244,41 @@ body {
   color: var(--blanco);
 }
 
-.adorno-floral {
-  display: inline-block;
-  color: var(--azul-rey);
-  font-size: 1.1rem;
-  margin-bottom: 0.7rem;
-  opacity: 0.75;
+/* FLORES NUBE (GYPSOPHILA) DECORATIVAS */
+.ramita-nube {
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(15, 44, 89, 0.08));
+}
+
+.ramita-centro {
+  width: 170px;
+  height: auto;
+  margin: 0 auto 0.6rem;
+  display: block;
+}
+
+.ramita-esq-sup {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 115px;
+  height: 115px;
+  opacity: 0.88;
+}
+
+.ramita-esq-inf {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 115px;
+  height: 115px;
+  transform: rotate(180deg);
+  opacity: 0.88;
 }
 
 .titulo-seccion {
+  position: relative;
+  z-index: 2;
   font-family: var(--fuente-serif);
   font-size: 2.3rem;
   font-weight: 600;
@@ -293,6 +320,8 @@ body {
 }
 
 .texto-cuerpo {
+  position: relative;
+  z-index: 2;
   font-size: 0.92rem;
   color: var(--texto-suave);
   max-width: 370px;
@@ -344,6 +373,8 @@ body {
 
 /* HISTORIA CON HILO ROJO CURSIVO */
 .historia-hilo-contenedor {
+  position: relative;
+  z-index: 2;
   max-width: 380px;
   margin: 1.5rem auto 0;
 }
@@ -450,6 +481,8 @@ body {
 
 /* TARJETA EVENTO E ITINERARIO FIJO */
 .card-evento {
+  position: relative;
+  z-index: 2;
   background-color: var(--blanco);
   border: 1px solid var(--beige-arena);
   border-radius: 14px;
@@ -501,6 +534,8 @@ body {
 }
 
 .itinerario {
+  position: relative;
+  z-index: 2;
   text-align: left;
   max-width: 300px;
   margin: 0 auto;
@@ -535,6 +570,8 @@ body {
 
 /* NOTA DE COLOR RESERVADO */
 .nota-color {
+  position: relative;
+  z-index: 2;
   font-size: 0.85rem;
   background-color: var(--beige-suave);
   border: 1px solid var(--beige-arena);
