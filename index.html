@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Boda | Luci &amp; Daniel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- PANTALLA INICIAL AZUL REY (SE QUEDA HASTA PULSAR "VER INVITACIÓN") -->
+  <div id="splash-rey" class="splash-rey" aria-hidden="false">
+    <div class="splash-marco">
+      <p class="splash-etiqueta">NOS CASAMOS</p>
+      <h1 class="splash-nombres">Luci <span>&amp;</span> Daniel</h1>
+      <p class="splash-fecha">13 · FEBRERO · 2027</p>
+      <div class="splash-linea"></div>
+      <button type="button" id="btn-entrar-splash" class="splash-btn">Ver invitación</button>
+    </div>
+  </div>
+
+  <!-- Botón flotante de música -->
+  <button type="button" id="btn-musica" class="btn-musica" aria-label="Reproducir o pausar música">
+    <span id="icono-musica">♫</span>
+  </button>
+  <audio id="audio-boda" loop>
+    <source src="assets/cancion.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main class="tarjeta-invitacion">
+
+    <!-- PORTADA / HERO -->
+    <header class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-marco-interior">
+        <p class="subtitulo-superior">NOS CASAMOS</p>
+        <p class="nombres-novios">Luci <span>&amp;</span> Daniel</p>
+        <p class="fecha-hero">13 · FEBRERO · 2027</p>
+        <a href="#texto-bienvenida" class="btn-outline-blanco">Detalles</a>
+      </div>
+    </header>
+
+    <!-- 1. TEXTO DE BIENVENIDA -->
+    <section id="texto-bienvenida" class="seccion seccion-beige revelar">
+      <span class="adorno-floral">✦</span>
+      <p class="frase-editorial">
+        “Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que amamos los vuelve inolvidables.”
+      </p>
+      <div class="separador-fino"></div>
+      <p class="texto-cuerpo">
+        Tenemos el honor de invitarte a celebrar nuestra boda.
+      </p>
+    </section>
+
+    <!-- 2. CUENTA REGRESIVA -->
+    <section class="seccion seccion-blanca revelar">
+      <h2 class="titulo-seccion">Faltan</h2>
+      <div class="contador-grid">
+        <div class="contador-caja">
+          <span id="dias">00</span>
+          <small>Días</small>
+        </div>
+        <div class="contador-caja">
+          <span id="horas">00</span>
+          <small>Horas</small>
+        </div>
+        <div class="contador-caja">
+          <span id="minutos">00</span>
+          <small>Min</small>
+        </div>
+        <div class="contador-caja">
+          <span id="segundos">00</span>
+          <small>Seg</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FOTOS (HILO ROJO ENTRE PEQUEÑOS + FOTO ACTUAL) -->
+    <section class="seccion seccion-beige revelar" id="historia-hilo">
+      <h2 class="titulo-seccion">Nuestra Historia</h2>
+      <p class="texto-cuerpo">Desde siempre, destinados a encontrarnos · Toca una foto para ampliarla</p>
+
+      <div class="historia-hilo-contenedor">
+        <!-- Fila superior: dos fotos de pequeños unidas por un hilo rojo cursivo en sus bordes -->
+        <div class="zona-ninos">
+          <svg class="svg-hilo-cursivo" viewBox="0 0 360 190" fill="none" preserveAspectRatio="none">
+            <path
+              class="trazo-hilo"
+              d="M 158 92 C 174 78, 192 104, 180 112 C 168 120, 186 146, 202 128"
+            />
+          </svg>
+
+          <div class="fila-ninos">
+            <button type="button" class="foto-item polaroid izq" data-index="0" aria-label="Ver foto de Luci de pequeña">
+              <img src="assets/luci-nina.jpeg" alt="Luci de pequeña" loading="lazy" />
+              <span class="etiqueta-polaroid">Luci</span>
+            </button>
+
+            <button type="button" class="foto-item polaroid der" data-index="1" aria-label="Ver foto de Daniel de pequeño">
+              <img src="assets/daniel-nino.jpeg" alt="Daniel de pequeño" loading="lazy" />
+              <span class="etiqueta-polaroid">Daniel</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Fila inferior: foto actual de ambos juntos -->
+        <div class="fila-actual">
+          <button type="button" class="foto-item polaroid actual" data-index="2" aria-label="Ver foto actual de Luci y Daniel">
+            <img src="assets/juntos-actual.jpeg" alt="Luci y Daniel actualmente" loading="lazy" />
+            <span class="etiqueta-polaroid">Hoy &amp; Siempre · 2027</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. UBICACIÓN Y HORARIOS (SIN DESPLEGABLES) -->
+    <section class="seccion seccion-blanca revelar">
+      <h2 class="titulo-seccion">Dónde &amp; Cuándo</h2>
+
+      <div class="card-evento">
+        <span class="etiqueta-evento">CEREMONIA &amp; RECEPCIÓN</span>
+        <h3>Jardín</h3>
+        <p class="hora-evento">14:30 HRS</p>
+        <p id="direccion-jardin" class="direccion-evento">Calle Cda. Fresnos #21, Bo. de la Luz, Santiago, Cuautlalpan</p>
+        <div class="acciones-ubicacion">
+          <a href="https://maps.app.goo.gl/uaeCgvcT4mmfxcJm6" target="_blank" rel="noopener" class="btn-marino">
+            Ver en Google Maps
+          </a>
+          <button type="button" id="btn-copiar-dir" class="btn-suave">Copiar dirección</button>
+        </div>
+        <span id="feedback-dir" class="feedback-dir"></span>
+      </div>
+
+      <!-- ITINERARIO FIJO -->
+      <div class="itinerario">
+        <div class="item-itinerario">
+          <span class="hora">15:00</span>
+          <span class="punto"></span>
+          <span class="actividad">Ceremonia por civil</span>
+        </div>
+
+        <div class="item-itinerario">
+          <span class="hora">17:00</span>
+          <span class="punto"></span>
+          <span class="actividad">Celebración</span>
+        </div>
+
+        <div class="item-itinerario">
+          <span class="hora">20:30</span>
+          <span class="punto"></span>
+          <span class="actividad">Brindis</span>
+        </div>
+
+        <div class="item-itinerario">
+          <span class="hora">21:00</span>
+          <span class="punto"></span>
+          <span class="actividad">Actividades sorpresa</span>
+        </div>
+      </div>
+
+      <!-- NOTA DE COLOR RESERVADO -->
+      <div class="nota-color">
+        El color <strong>blanco</strong> queda reservado exclusivamente para la novia.
+      </div>
+    </section>
+
+    <!-- 5. CONFIRMACIÓN DE ASISTENCIA (RSVP) -->
+    <section class="seccion seccion-marino revelar">
+      <h2 class="titulo-seccion blanco">Confirmar Asistencia</h2>
+      <p class="texto-cuerpo claro">
+        Por favor confírmanos tu asistencia antes del 24 de enero.
+      </p>
+
+      <form id="form-rsvp" class="formulario-rsvp">
+        <input type="text" id="nombre-invitado" placeholder="Tu nombre completo" required />
+
+        <select id="asistencia" required>
+          <option value="" disabled selected>¿Nos acompañarás?</option>
+          <option value="Sí, asistiré con mucho gusto">Sí, asistiré con mucho gusto</option>
+          <option value="Lo siento, no podré asistir">Lo siento, no podré asistir</option>
+        </select>
+
+        <input type="number" id="num-personas" min="1" max="6" placeholder="Número de lugares (ej. 2)" required />
+
+        <textarea id="mensaje-novios" rows="3" placeholder="Mensaje para los novios (opcional)"></textarea>
+
+        <button type="submit" class="btn-beige">Enviar por WhatsApp</button>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <p>Luci &amp; Daniel · 2027</p>
+    </footer>
+
+  </main>
+
+  <!-- VISOR LIGHTBOX PARA FOTOS -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button type="button" id="lb-cerrar" class="lb-cerrar" aria-label="Cerrar">&times;</button>
+    <button type="button" id="lb-prev" class="lb-nav lb-prev" aria-label="Anterior">&#10094;</button>
+    <img id="lb-img" src="" alt="Foto ampliada" />
+    <button type="button" id="lb-next" class="lb-nav lb-next" aria-label="Siguiente">&#10095;</button>
+    <span id="lb-contador" class="lb-contador">1 / 3</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
